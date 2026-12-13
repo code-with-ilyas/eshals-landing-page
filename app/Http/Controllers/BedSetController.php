@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Support\Catalog;
+use Illuminate\Contracts\View\View;
 
 class BedSetController extends Controller
 {
-      public function index()
+    public function index(): View
     {
-        return view ('bedset.index');
+        return view('bedset.index', [
+            'products' => Catalog::products('bed-sets'),
+        ]);
     }
-};
+}

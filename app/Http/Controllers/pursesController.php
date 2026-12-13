@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Support\Catalog;
+use Illuminate\Contracts\View\View;
 
 class pursesController extends Controller
 {
-     public function index()
+    public function index(): View
     {
-        return view ('purses.index');
+        return view('purses.index', [
+            'products' => Catalog::products('purses'),
+        ]);
     }
-};
+}
