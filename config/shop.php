@@ -17,4 +17,21 @@ return [
     'tagline' => 'Beautiful dresses for girls, women and gents',
     'whatsapp_link' => 'https://chat.whatsapp.com/FRGhU3hJd4a7c6x4znIUpT?mode=wwt',
     'copyright_year' => 2025,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Super admin account
+    |--------------------------------------------------------------------------
+    |
+    | The super admin is created by SuperAdminSeeder from these values.
+    | Keep the real email and password only in the local .env file —
+    | never commit them to the repository.
+    |
+    */
+
+    'super_admin' => [
+        'name' => env('SUPER_ADMIN_NAME', 'Super Admin'),
+        'email' => env('SUPER_ADMIN_EMAIL'),
+        'password' => env('SUPER_ADMIN_PASSWORD'),
+    ],
 ];

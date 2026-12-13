@@ -12,6 +12,21 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_SUPER_ADMIN = 'super_admin';
+
+    public const ROLE_CUSTOMER = 'customer';
+
+    /**
+     * Whether this user is the shop's super admin.
+     *
+     * The role is deliberately not mass assignable, so it can never be
+     * set through a public form such as registration.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+
     /**
      * The attributes that are mass assignable.
      *
