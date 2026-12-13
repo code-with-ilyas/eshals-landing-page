@@ -68,7 +68,11 @@
                     <a href="{{ route('register') }}" class="btn-primary !px-5 !py-2">Register</a>
                 @endguest
                 @auth
-                    <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+                    @if (auth()->user()->isSuperAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link">Admin Dashboard</a>
+                    @else
+                        <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn-outline !px-5 !py-2">Logout</button>
@@ -98,7 +102,11 @@
                             <a href="{{ route('register') }}" class="btn-primary flex-1 !py-2">Register</a>
                         @endguest
                         @auth
-                            <a href="{{ route('dashboard') }}" class="btn-outline flex-1 !py-2">Dashboard</a>
+                            @if (auth()->user()->isSuperAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class="btn-outline flex-1 !py-2">Admin</a>
+                            @else
+                                <a href="{{ route('dashboard') }}" class="btn-outline flex-1 !py-2">Dashboard</a>
+                            @endif
                             <form method="POST" action="{{ route('logout') }}" class="flex-1">
                                 @csrf
                                 <button type="submit" class="btn-primary w-full !py-2">Logout</button>
